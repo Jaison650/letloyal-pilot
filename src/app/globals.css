@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    --brand-primary:   #0d9488;
+    --brand-secondary: #14b8a6;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    overscroll-behavior: none;
+  }
+
+  /* Remove iOS input styling */
+  input, textarea, select {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* Smooth scrollbar */
+  ::-webkit-scrollbar       { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-gray-300 rounded-full; }
+}
+
+@layer components {
+  /* ── Card ──────────────────────────────────────────────────────────────── */
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6;
+  }
+
+  /* ── Button base ──────────────────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold
+           transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-teal-600 hover:bg-teal-700 text-white focus:ring-teal-500;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 focus:ring-gray-300;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 hover:bg-red-700 text-white focus:ring-red-500;
+  }
+
+  .btn-sm  { @apply text-sm px-3 py-1.5; }
+  .btn-md  { @apply text-sm px-4 py-2; }
+  .btn-lg  { @apply text-base px-6 py-3; }
+  .btn-xl  { @apply text-base px-8 py-4; }
+
+  /* ── Input ────────────────────────────────────────────────────────────── */
+  .input {
+    @apply w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm
+           text-gray-900 placeholder-gray-400 transition
+           focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent
+           disabled:bg-gray-50 disabled:text-gray-400;
+  }
+
+  /* ── Badge ────────────────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .badge-green  { @apply badge bg-green-100 text-green-700; }
+  .badge-yellow { @apply badge bg-yellow-100 text-yellow-700; }
+  .badge-red    { @apply badge bg-red-100 text-red-700; }
+  .badge-gray   { @apply badge bg-gray-100 text-gray-600; }
+  .badge-teal   { @apply badge bg-teal-50 text-teal-700; }
+
+  /* ── Page wrapper ─────────────────────────────────────────────────────── */
+  .page-wrapper {
+    @apply min-h-screen bg-gray-50;
+  }
+
+  /* ── Mobile bottom nav spacer ─────────────────────────────────────────── */
+  .bottom-nav-spacer {
+    @apply h-20 md:h-0;
+  }
+}
+
+@layer utilities {
+  /* Safe area insets for PWA on iOS */
+  .safe-top    { padding-top:    env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  .safe-left   { padding-left:   env(safe-area-inset-left); }
+  .safe-right  { padding-right:  env(safe-area-inset-right); }
+
+  /* Hide scrollbar but keep scrollable */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-gradient-to-r from-teal-600 to-teal-400 bg-clip-text text-transparent;
+  }
+
+  /* ── Dashboard semantic aliases (match v1 custom utilities) ──────────────── */
+  .bg-brand-bg        { @apply bg-gray-50; }
+  .border-brand-border{ @apply border-gray-200; }
+  .text-text-dark     { @apply text-gray-900; }
+  .text-text-medium   { @apply text-gray-600; }
+  .text-text-light    { @apply text-gray-400; }
+  .text-primary       { @apply text-teal-600; }
+  .bg-primary         { @apply bg-teal-600; }
+  .bg-primary-light   { @apply bg-teal-50; }
+  .text-accent        { @apply text-teal-400; }
+  .bg-accent          { @apply bg-teal-400; }
+  .text-status-success{ @apply text-green-600; }
+  .text-status-error  { @apply text-red-600; }
+  .shadow-card        { @apply shadow-sm; }
+  .shadow-btn-hover   { @apply shadow-lg; }
+  .font-jakarta       { @apply font-bold; }
+  .form-input         { @apply input; }
+  .form-label         { @apply block text-sm font-medium text-gray-700 mb-1.5; }
+  .skeleton           { @apply bg-gray-200 animate-pulse rounded; }
+}
